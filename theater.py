@@ -12,7 +12,6 @@ from data import CHART, EVENTS, SHOWS
 # Every open seat, as a list of (row, seat).
 def open_seats(chart):
     seats = []
-    print("OPEN SEATS: \n")
     for r in range(len(chart)):
         for c in range(len(chart[r])):
             if chart[r][c] == "O":
@@ -25,7 +24,13 @@ def open_seats(chart):
 # Every way to seat `size` people side by side in one row.
 # Each way is a list of (row, seat).
 def all_spots(chart, size):
-    return None
+    seats = open_seats(chart)
+    spots = []
+    for i in range(len(seats) - size + 1):
+        group = seats[i:i + size]
+        if group[-1][0] - group[0][0] == 0 and group[-1][1] - group[0][1] == size - 1:
+                spots.append(group)
+    return spots
 
 
 # -------- Level 3 --------
